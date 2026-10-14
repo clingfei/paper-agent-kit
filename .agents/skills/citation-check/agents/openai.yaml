@@ -1,0 +1,4 @@
+interface:
+  display_name: "Citation Check"
+  short_description: "Verify bibliography metadata and citation support"
+  default_prompt: "Use $citation-check to audit the citations in this paper section and its bibliography."

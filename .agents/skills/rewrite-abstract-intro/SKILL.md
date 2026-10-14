@@ -1,0 +1,32 @@
+---
+name: rewrite-abstract-intro
+description: Reorganize or rebuild a systems/security paper's abstract and introduction with explicit paragraph roles, causal logic, and abstract-to-introduction correspondence. Use for substantial opening-storyline edits, not routine sentence polishing.
+---
+
+# Rewrite Abstract and Introduction
+
+This is a **structure-first** workflow. Follow `AGENTS.md` for author authority, `docs/writing-style.md` for language, and `references/intro-structure.md` for opening-section roles. Never invent scientific claims to make the opening look complete.
+
+## Inputs and scope
+
+- Locate the LaTeX root from the repository, not from a fixed path. Read the current Abstract and Introduction, their relevant `\input` / `\include` files, then the Design, Evaluation, and Related Work needed to verify proposed claims.
+- Extract the author's actual problem, gap, insight, mechanisms, contribution statements, supported headline results, and scope qualifiers. If the body does not support a claim, **flag it**, rather than writing it into the opening.
+- Respect the user's editing scope: Introduction-only requests do not authorize silently changing the Abstract, and planning-only requests are read-only.
+
+## Procedure
+
+1. **Map current roles.** Label each existing Introduction paragraph and Abstract sentence with its intended argumentative role; identify missing, mixed, duplicated, premature, or out-of-order material.
+2. **Diagnose the causal chain.** For every transition, ask what the prior paragraph establishes and whether it logically motivates the next. Check that the insight answers the identified gap and that the proposed system realizes the insight.
+3. **Prepare a relocation plan.** Show `existing paragraph → target role / move / merge / keep / trim`. Distinguish editorial reordering from scientific changes that need author decisions. Prefer moving existing evidence before rephrasing it.
+4. **Rebuild the Introduction.** Work paragraph by paragraph, with clear topic sentences and transitions. Preserve technical agency, restrictions, conditional statements, original numbers, `\cite{}`, labels, and established terms. Keep concrete motivation, defer low-level implementation details.
+5. **Derive or check the Abstract last.** If rewriting the Abstract is in scope, compress the resulting Introduction into the abstract roles. Otherwise provide a mismatch report without changing the Abstract. Every central abstract assertion must match the Introduction and its underlying evidence.
+6. **Verify end-to-end.** Read the opening as an uninterrupted argument; check the mapping, new/unjustified claims, omitted evidence, macro/citation integrity, and submission length. Compile if files were edited and an existing build is available.
+
+## Output
+
+- A concise role/logic diagnosis and reorganization map.
+- Revised LaTeX only for the authorized scope, or a proposed outline if edits were not requested.
+- An explicit Abstract ↔ Introduction mismatch list (if any) and unresolved evidence or scientific decisions.
+- If editing files, report changed paths, diff review, and build result. Do not claim compilation or evidence verification if not run.
+
+Do not force a specific number of paragraphs, sentences, contributions, or experimental questions. Venue rules and coherent argument take precedence over rigid templates.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "12-Pass Paper Refinement"
+  short_description: "Serial full-paper writing and drift audit"
+  default_prompt: "Use $iter-refine-writing for the explicitly requested twelve-round full-paper writing refinement."

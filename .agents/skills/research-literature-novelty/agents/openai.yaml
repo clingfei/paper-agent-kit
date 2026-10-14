@@ -1,0 +1,4 @@
+interface:
+  display_name: "Literature + Novelty"
+  short_description: "Verify closest work and novelty threats"
+  default_prompt: "Use $research-literature-novelty to investigate the closest prior work and the novelty risk of these claims."

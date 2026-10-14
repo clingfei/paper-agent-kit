@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full-Paper PC Review"
+  short_description: "Read-only adversarial full-paper review"
+  default_prompt: "Use $iter-review-critique to perform a source-grounded, full-paper reviewer critique without modifying the manuscript."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rewrite Abstract + Intro"
+  short_description: "Rebuild opening logic and abstract correspondence"
+  default_prompt: "Use $rewrite-abstract-intro to diagnose paragraph roles and restructure this paper opening without changing its claims."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Writing"
+  short_description: "Refine LaTeX prose without changing technical meaning"
+  default_prompt: "Use $paper-writing to improve the selected paper text while preserving its technical claims."
