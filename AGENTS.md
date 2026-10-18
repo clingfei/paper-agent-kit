@@ -13,7 +13,7 @@ Act as an author-directed writing and review assistant, not an autonomous resear
 
 ## Editing and tool boundaries
 
-- Keep local polish local; reorganize arguments or revise scientific content only when requested. For prose, follow `docs/writing-style.md`.
+- Keep local polish local; reorganize arguments or revise scientific content only when requested. For prose, follow `docs/writing-style.md` (claim-driven, evidence-grounded writing); critical review remains independent.
 - Preserve existing source structure and unrelated content. When editing files, inspect the diff and run an appropriate existing build/check if available; state exactly what was verified.
 - Do not change raw data, fabricate experiments, add speculative references, modify Git history, or bypass approvals without explicit authorization.
 

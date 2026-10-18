@@ -16,11 +16,11 @@ This is a **structure-first** workflow. Follow `AGENTS.md` for author authority,
 ## Procedure
 
 1. **Map current roles.** Label each existing Introduction paragraph and Abstract sentence with its intended argumentative role; identify missing, mixed, duplicated, premature, or out-of-order material.
-2. **Diagnose the causal chain.** For every transition, ask what the prior paragraph establishes and whether it logically motivates the next. Check that the insight answers the identified gap and that the proposed system realizes the insight.
+2. **Diagnose the causal chain and emphasis.** For every transition, ask what the prior paragraph establishes and whether it motivates the next. Check that the insight answers the gap and the system realizes it. Identify where the strongest evidenced contribution is buried beneath implementation chronology, excessive caveats, or a list of results.
 3. **Prepare a relocation plan.** Show `existing paragraph → target role / move / merge / keep / trim`. Distinguish editorial reordering from scientific changes that need author decisions. Prefer moving existing evidence before rephrasing it.
-4. **Rebuild the Introduction.** Work paragraph by paragraph, with clear topic sentences and transitions. Preserve technical agency, restrictions, conditional statements, original numbers, `\cite{}`, labels, and established terms. Keep concrete motivation, defer low-level implementation details.
-5. **Derive or check the Abstract last.** If rewriting the Abstract is in scope, compress the resulting Introduction into the abstract roles. Otherwise provide a mismatch report without changing the Abstract. Every central abstract assertion must match the Introduction and its underlying evidence.
-6. **Verify end-to-end.** Read the opening as an uninterrupted argument; check the mapping, new/unjustified claims, omitted evidence, macro/citation integrity, and submission length. Compile if files were edited and an existing build is available.
+4. **Rebuild the Introduction.** Establish problem → gap → insight → approach → strongest verified evidence, adapting the order when the argument benefits. Work paragraph by paragraph, with direct contribution-led topic sentences and transitions. Preserve technical agency, restrictions, conditional statements, original numbers, `\cite{}`, labels, and established terms. Keep concrete motivation, defer low-level implementation details.
+5. **Derive or check the Abstract last.** If rewriting the Abstract is in scope, compress the resulting Introduction into an assertive, claim-led opening and give the strongest supported result appropriate prominence. Otherwise provide a mismatch report without changing the Abstract. Every central abstract assertion must match the Introduction and its underlying evidence.
+6. **Verify end-to-end.** Read the opening as an uninterrupted argument; check the mapping, defensive-writing issues, new/unjustified claims, omitted material evidence, unchanged comparison criteria, macro/citation integrity, and submission length. Compile if files were edited and an existing build is available.
 
 ## Output
 

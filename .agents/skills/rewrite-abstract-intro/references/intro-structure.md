@@ -24,7 +24,7 @@ Different venues and article types may combine, reorder, or omit roles where jus
 - Key insight and concise description of the approach.
 - Substantiated headline evidence or scope of validation, plus an accurately bounded takeaway.
 
-Treat the abstract as the completed Introduction compressed, **not** as an independent sales pitch. Align names, claims, conditions, baselines, and numbers with the Introduction and verified manuscript body. Do not add unmeasured performance figures or security guarantees.
+Give the strongest supported insight and evidence prominence, avoiding defensive preambles. Treat the abstract as the completed Introduction compressed, **not** as an independent sales pitch. Align names, claims, conditions, baselines, and numbers with the Introduction and verified manuscript body. Do not add unmeasured performance figures or security guarantees.
 
 ## Correspondence and causal checks
 
@@ -32,5 +32,5 @@ Treat the abstract as the completed Introduction compressed, **not** as an indep
 2. For each Introduction paragraph, identify its role and one-sentence claim; split mixed roles only when clarity improves.
 3. Follow the full causal chain: context → problem → why alternatives leave a gap → insight → mechanism → credible evidence. Locate every unargued jump.
 4. The abstract must not claim more generality, stronger security, or better results than the body; qualifications survive compression.
-5. The Introduction should not drown the insight in implementation history; move excessive detail to Background/Design rather than silently deleting it.
+5. The Introduction should not drown the insight in implementation history, unnecessary apologetic caveats, or un-interpreted result lists; move excess detail to Background/Design/Evaluation rather than silently deleting necessary evidence.
 6. Preserve venue length, anonymity, definitions, macros, bibliography keys, and section references.

@@ -28,10 +28,10 @@ Run rounds in order; do not conceal skipped checks. Multiple-agent delegation is
 | 5 | Cross-section consistency | Architecture paths, actors, security boundaries, claims, figures, baselines, units, result qualifiers, citations |
 | 6 | Language: sentences | Split overloaded sentences, fix ambiguous subjects/referents and awkward clause connections |
 | 7 | Language: words | Remove filler, redundant terminology, vague verbs and needless jargon without changing technical nouns |
-| 8 | Terminology + claim tone | Definition order, one name per concept, quantified/scope-consistent guarantees, neither hype nor defensive omission of real limitations |
-| 9 | Readability/flow | Old-to-new information, transitions, paragraph emphasis, consistent academic voice |
+| 8 | Terminology + defensive-writing audit | Definition order, one name per concept; flag buried strengths, needless self-weakening, and un-interpreted numbers; keep warranted qualifiers and real limitations |
+| 9 | Readability/flow | Old-to-new information, transitions, claim-first paragraphs, decisive evidence-led takeaways, consistent academic voice |
 | 10 | Citations and bibliography | Apply `citation-check` to high-impact assertions, unverified entries and missing references; preserve legitimate keys |
-| 11 | Meaning-preservation audit | Compare final text to entry snapshot: claims, numbers, RQs if present, threats, implementation semantics, citations, limitations and unintended deletions |
+| 11 | Meaning-preservation audit | Compare final text to entry snapshot: claims, numbers, RQs if present, threats, baselines/metrics, implementation semantics, citations, negative evidence, limitations and unintended deletions |
 
 ## Per-round loop
 

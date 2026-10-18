@@ -8,7 +8,7 @@
 AGENTS.md                           # 唯一的全局权限和准确性规则
 CLAUDE.md                           # Claude Code 入口，遵循 AGENTS.md
 docs/
-  writing-style.md                  # 唯一的详细论文写作规范
+  writing-style.md                  # 唯一的详细论文写作规范（发布会原则）
   reviewer-checklist.md             # 审稿标准、严重程度和报告格式
 .agents/skills/
   paper-writing/SKILL.md            # 日常段落 / 章节润色
@@ -30,6 +30,14 @@ docs/
 - **Codex：** 打开整个论文仓库；重新开始 Codex 会话以加载指令，明确调用 `$skill-name`，或要求读取对应 Skill 文件。
 - **Claude Code：** `CLAUDE.md` 引用全局规则；如果希望原生使用 `/skill-name`，可在仓库根目录执行 `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`（`.claude/skills` 未存在时）。也可让 Claude 直接读取指定 `SKILL.md`。
 
+## 写作风格：发布会原则（Claim-Driven Writing）
+
+写作时把论文视为**最强科学贡献的清晰展示，而不是实验过程的工作汇报**：突出关键洞察、先下可证实的论点再给数据、主动解释优势、避免无谓的防御性措辞。Abstract/Introduction 按问题 → 缺口 → 洞察 → 方法 → 最硬证据组织；Evaluation 的每个实验都应承担论证职责；Conclusion 强化主要记忆点。
+
+这是一条**表达规则**，不是改变证据的许可：必须报告影响主张的重要负面结果与权衡，不得事后调整比较口径或隐藏弱项。`paper-review` 与 `iter-review-critique` 仍保持独立、严格的审稿标准。
+
+完整规则只维护在 `docs/writing-style.md`，避免在多个 Skills 中重复。
+
 ## 哪些任务调用哪个 Skill
 
 | 任务 | Skill | 修改论文？ |
@@ -47,12 +55,12 @@ docs/
 ## 可以直接使用的指令
 
 ```text
-$paper-writing 精炼这段 LaTeX，保持原有技术语义、条件和引用，只给出可替换文本。
+$paper-writing 按发布会原则精炼这段 LaTeX，突出最强且有证据的论点，避免不必要的自我削弱，保持技术语义、条件和引用。
 $paper-review 检查 Design 的执行路径、最小权限与关键假设，按 P0/P1/P2 列出问题，不修改正文。
 $citation-check 检查 Introduction 中这些引用的元数据与实际支持范围，不自动修改 reference.bib。
 $rewrite-abstract-intro 先标注每段承担的角色，再重构 Introduction，并在允许的范围内使 Abstract 与正文一致。
 $research-literature-novelty 围绕当前的三个核心主张检索最接近工作，去除自造术语后比较机制和证据，给出创新性风险。
-$iter-refine-writing 对整篇论文完成 12 轮串行写作精修，最后检查数字、引用和技术语义是否偏离原文。
+$iter-refine-writing 对整篇论文完成 12 轮串行写作精修，其中包含 Defensive-Writing Audit，最后检查数字、比较口径、引用和技术语义是否偏离原文。
 $iter-review-critique 模拟 IEEE S&P PC Reviewer，对全文初读、建立拒稿论点、外部查证并重读，给出证据支持的最终评审，不改论文。
 ```
 
@@ -65,5 +73,6 @@ $iter-review-critique 模拟 IEEE S&P PC Reviewer，对全文初读、建立拒�
 ## 升级与检查
 
 1. 确认七个 Skill 的 frontmatter、内部引用和 `agents/openai.yaml` 有效。
-2. 检查原有论文、数据、BibTeX 和项目自定义 AGENTS 规则均未被覆盖。
-3. 如 Codex 未显示 Skill，重新加载工作区，或明确要求读取该 Skill 的 `SKILL.md`。
+2. 如从旧版升级，手动清理已经不再使用的 `docs/paper-contract.md` 和 `docs/evidence-map.md`（若存在）。
+3. 检查原有论文、数据、BibTeX 和项目自定义 AGENTS 规则均未被覆盖。
+4. 如 Codex 未显示 Skill，重新加载工作区，或明确要求读取该 Skill 的 `SKILL.md`。
