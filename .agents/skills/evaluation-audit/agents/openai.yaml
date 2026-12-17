@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evaluation Audit"
+  short_description: "Check baselines, statistics and empirical claims"
+  default_prompt: "Use $evaluation-audit to check these comparisons, recompute the reported metrics and flag unsupported conclusions."

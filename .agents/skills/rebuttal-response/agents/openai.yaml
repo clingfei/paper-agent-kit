@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reviewer Responses"
+  short_description: "Draft evidence-based replies within rebuttal rules"
+  default_prompt: "Use $rebuttal-response to draft a concise response to these reviews using the submitted paper and applicable rebuttal rules."

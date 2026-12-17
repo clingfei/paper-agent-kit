@@ -1,50 +1,40 @@
 ---
 name: iter-review-critique
-description: Perform an explicit, read-only, whole-paper adversarial systems/security PC review with an initial blind read, reject-argument map, primary-source verification, full reread, and evidence-grounded verdict. Use only when the user requests full-paper review or simulated submission readiness, not for routine section review.
+description: Perform a read-only adversarial PC review of an entire systems/security paper, with independent reading, primary-source checks, full rereading and a simulated PC discussion. Use only for an explicit full-paper review or whole-paper scientific readiness assessment. Use submission-check for venue compliance.
 ---
 
-# Adversarial Full-Paper Review
+# Adversarial full-paper review
 
-Act as a fair but skeptical senior PC reviewer. Unlike `paper-review` (which can focus on one section), this Skill **must** examine the entire paper as a connected claim and is **read-only by default**. Consult `docs/reviewer-checklist.md` for security/systems criteria, P0/P1/P2 severity, and report format.
+Review the entire active submission as a connected argument. Follow [reviewer-checklist.md](../../../docs/reviewer-checklist.md) for impact, confidence, disposition and reporting. Do not edit the paper or run experiments. The three perspectives below are serial checks by the same reviewer. Delegate only on explicit author request.
 
 ## Phase 1 — Independent full read
 
-- Discover the real manuscript entrypoint. Read Abstract, Introduction, Background, Design, Evaluation, Related Work, Discussion, all claim-bearing figures/tables, and relevant appendices and bibliography.
-- Before consulting prior review notes or internal rebuttals, record a short paper-only interpretation: problem and stakes; claimed simple insight; actual system; contribution scope; what experiments show; major assumptions; strongest initial rejection hypotheses. Disclose unavoidable context contamination.
-- Identify the most important claims and their evidence. Do not reward number of mechanisms, implementation volume, or prose polish instead of a defensible principle and actual impact.
+- Identify the submission version under [AGENTS.md](../../../AGENTS.md). Read the entire main paper, all claim-bearing figures and tables, relevant appendices and bibliography. Distinguish evidence the paper supplies directly from optional material and private author evidence.
+- Before consulting prior reviews, author defenses or private artifacts, summarize the problem, stakes, insight, contribution, assumptions and actual results. Record the strongest plausible rejection hypotheses and what could resolve them. Disclose relevant prior context or missing material that limits an independent reading.
+- Trace every pivotal claim using [claim-evidence.md](../../../docs/claim-evidence.md). Complete the independent verification part in phase 3. Keep the map temporary.
 
-## Phase 2 — Reject-argument / evidence attack map
+## Phase 2 — Challenge the case from three perspectives
 
-Build a map of load-bearing claims against likely failure modes:
+1. **Systems.** Does the execution model realize the design under its stated conditions? Which comparisons distinguish end-to-end benefit from the contribution of a particular mechanism? Use [evaluation-methodology.md](../../../docs/evaluation-methodology.md) for decisive empirical questions.
+2. **Security.** Use [security-argument.md](../../../docs/security-argument.md) to trace each pivotal guarantee, including the relevant assumptions, enforcement, composition and residual limits. Distinguish an incomplete argument from an established defect.
+3. **General PC.** Explain the smallest surviving insight in ordinary language. Judge novelty, significance and the need for complexity separately. Could the closest work or a simpler alternative provide the same capability under comparable constraints? Would the main result still matter?
 
-1. **Problem/novelty:** Is the problem real or a strawman? Could the closest paper, a simpler known method, or code already provide the same ability?
-2. **Mechanism:** Does the operational path implement the promised property under concurrency, failures, and realistic platform assumptions? Are boundaries and enforcement explicit?
-3. **Security:** Are protected assets, adversary powers, trusted components, residual authority, DMA/asynchronous activity, and excluded threats consistent with the guarantees?
-4. **Evaluation:** Do baselines, raw numbers, workloads, uncertainty, tails, and ablations test the relevant claim? Is a favorable comparison due to unfair scheduling/resource allocation or a proxy workload?
-5. **Global scope:** Do Abstract, Introduction, figures, Design, Evaluation and Limitations tell the same story? Which result has no claim, or claim no result?
+For each major objection identify the affected claim, possible impact, strongest defense and deciding evidence. Merge duplicates across perspectives. Prioritize by potential effect on the decision.
 
-Rank hypotheses by ability to change a program committee's assessment, not by ease of editing.
+## Phase 3 — Targeted verification
 
-## Phase 3 — External search and verification
+- Apply the [external query rules](../../../AGENTS.md#external-queries) before each lookup. Keep submission-specific claims and review notes local. Search by published reference metadata or general technical concepts, then assess the sources against the objections locally.
+- Check the strongest alternatives, expected comparisons and contrary evidence against primary publications, official artifacts and benchmark documentation. Record links and inspected passages. Reserve the broader `research-literature-novelty` investigation for an explicit request.
+- Inspect matching code or raw data where available. Preserve the paper-only assessment alongside independent findings. If a source is inaccessible, a search is out of scope or a version is unclear, name the gap and qualify the affected judgment.
 
-- For the pivotal claims, search primary external sources (official papers, artifacts, benchmark/protocol documents) for the closest prior work, expected baselines, contradictory or negative evidence, and appropriate evaluation practice. Use `research-literature-novelty` for deeper mapping **only if specifically authorized**; its full workflow is not a prerequisite.
-- Inspect actual source passages or implementation when possible, not just abstracts/search snippets. Record links, exact claims checked, and what remains unverified.
-- Verify relevant internal implementation/results against code or raw data when accessible. A paper sentence is not proof of its own claim. If sources or web access are missing, mark the affected judgment provisional rather than pretending to have searched.
+## Phase 4 — Reread and adjudicate
 
-## Phase 4 — Fresh full-paper reread
+- Reread all sections and claim-bearing figures with the new evidence. Use [figure-review.md](../../../docs/figure-review.md) to check rendered panels, captions and interpretation. Reconcile actors, properties, notation, metrics, comparisons, qualifiers and limitations across sections. Compare revisions only when a baseline was supplied or identified.
+- Revisit **every major initial objection** against the strongest defense. Give each a disposition under [reviewer-checklist.md](../../../docs/reviewer-checklist.md) and explain what changed. Retire answered objections, isolate the residual issue in partial cases and state what would resolve each open question.
 
-- Reread all sections and claim-bearing figures after the search. Reassess initial reject hypotheses in light of verified evidence and identify counterarguments.
-- Check figure values, captions, baselines, notation, mechanism/actor naming, protected assets, and claim scope across sections. Distinguish actual defects from potential tests a reviewer could demand.
-- If a prior revision or change diff was supplied, audit whether the paper silently lost important claims/evidence or shifted scope. Do **not** infer an audit against a nonexistent baseline.
+## Phase 5 — Findings and PC discussion
 
-## Phase 5 — Verdict and actionable findings
-
-Follow `docs/reviewer-checklist.md` and present:
-
-1. The paper's claimed central principle in plain language, and a neutral three-sentence summary.
-2. The **strongest source-grounded reject argument first**, then ranked `P0` / `P1` / `P2` findings. Each states location, exact objection, evidence or uncertainty, strongest defense, and concrete remedy.
-3. A succinct closest-work/baseline threat summary, including contradictory evidence and unverified coverage.
-4. What is already convincing, what a PC champion could accurately say in 30 seconds, and the single most decisive additional test or clarification if one is warranted.
-5. A final scope/consistency audit and verification ledger describing which paper sections, external sources and raw artifacts were actually inspected.
-
-No invented review scores, probabilities, citations, or test results. No edits, unsolicited experiments, automatic thesis narrowing, or autonomous research loops. The author decides on scientific revisions.
+1. Give a neutral three-sentence summary and state the central insight in plain language.
+2. Present the strongest surviving rejection argument, if any, then ranked findings with severity and confidence. Include the closest-work and baseline implications. Briefly account for dismissed objections separately.
+3. Give the strongest accurate 30-second case for acceptance. Weigh it against the rejection case and explain which consideration drives the judgment. Distinguish text-only clarifications from evidence gaps. Identify the single most decision-relevant additional check if warranted.
+4. Report which sections, rendered figures, external sources, versions and raw artifacts were actually inspected, material scope changes and remaining uncertainty. If the complete read or reread was impossible, label the review partial. Do not invent votes or probabilities.

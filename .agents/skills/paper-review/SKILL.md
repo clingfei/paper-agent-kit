@@ -1,19 +1,13 @@
 ---
 name: paper-review
-description: Critically review a systems/security paper or section as a skeptical, fair PC reviewer. Use to assess novelty, storyline, security, design, evidence, evaluation, limitations, or publication readiness. Read-only unless editing is explicitly requested.
+description: Review a selected section, figure, argument or claim in a systems/security paper as a skeptical PC reviewer. Use for focused critique, including a section's clarity or security reasoning. Route detailed experiment audits to evaluation-audit and explicit whole-paper PC reviews to iter-review-critique.
 ---
 
-# Paper Review
+# Focused paper review
 
-Use `docs/reviewer-checklist.md` for the **review criteria, severity levels, and report format**. Apply it selectively to the material at hand; do not repeat that checklist here.
+Use [reviewer-checklist.md](../../../docs/reviewer-checklist.md) for criteria, severity, confidence and reporting. Stay within the requested scope and read only the context needed to decide it. Review is read-only unless the author separately requests edits.
 
-## Workflow
-
-1. **Read independently:** Inspect the paper or selected section with enough context to judge what it actually communicates before consulting defenses or intended rebuttals.
-2. **Reconstruct the case:** Extract the problem, central insight, operational mechanism, claim scope, and actual evidence.
-3. **Challenge it fairly:** Test the strongest relevant prior-work alternative, simpler explanations, hidden assumptions, and whether mechanisms jointly realize the stated model.
-4. **Verify pivotal objections:** Where feasible, inspect source code, raw results, or primary publications. Separate demonstrated defects from unverified concerns and plausible counterarguments.
-5. **Cross-check:** Compare the paper's major claims with figures, evaluation, and limitations. Build a temporary Claim → Evidence mapping when useful, without maintaining a second design document.
-6. **Prioritize and report:** Follow the severity and output conventions in `docs/reviewer-checklist.md`; suggest the smallest meaningful remedy for each issue.
-
-Do not automatically run experiments, change the thesis, or rewrite the manuscript. The author decides which substantive feedback to accept.
+1. Read the active passage independently of prior defenses. Reconstruct the intended claim, reader-visible reasoning and relevant conditions. For a revision, recheck previous objections against the current text.
+2. Trace the pivotal claims using [claim-evidence.md](../../../docs/claim-evidence.md). Check the strongest reasonable alternative, missing premise or counterevidence. Verify consequential objections against available primary sources, code or data.
+3. For security guarantees use [security-argument.md](../../../docs/security-argument.md). For empirical reasoning use the relevant parts of [evaluation-methodology.md](../../../docs/evaluation-methodology.md). For a figure or table inspect the rendered evidence using [figure-review.md](../../../docs/figure-review.md). Do not launch a broader review or new experiments.
+4. Test the strongest defense before reporting. Lead with the surviving findings, precise locations and smallest useful remedies. State uncertainty and any checks skipped. A focused review can conclude that no substantive problem was found.

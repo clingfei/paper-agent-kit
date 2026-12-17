@@ -1,10 +1,10 @@
 # Systems/Security Paper Writing Rules
 
-These conventions govern English research-paper prose. Write **claim-first, confidently, and with evidence**: a paper presents its strongest scientific contribution, not a chronological work report. Accuracy and explicit author instructions take precedence. `AGENTS.md` defines editing authority; this file is the single source of writing-style rules. Critical review follows `docs/reviewer-checklist.md` independently of the advocacy style used for prose.
+These conventions govern English research-paper prose. Lead with the strongest supported scientific contribution and explain its evidence. Accuracy and explicit author instructions take precedence. [AGENTS.md](../AGENTS.md) defines editing authority. This file is the single source of writing-style rules. Critical review follows [reviewer-checklist.md](reviewer-checklist.md) independently.
 
 ## 1. Argument and contribution
 
-- Give each paragraph one identifiable argumentative purpose. Lead with its main takeaway, then support it; connect it causally to the next paragraph.
+- Give each paragraph one identifiable purpose. Use the section's job to choose the opening, such as a fact, constraint, assumption or supported takeaway. Connect it to the reasoning that follows.
 - Explain **why** a design decision is needed before **what** it does, followed by enough **how** to substantiate it. Use concrete paths or examples before opaque abstractions when useful.
 - Organize around the strongest **supported** insight, boundary, invariant, or system model. Do not substitute a mechanism zoo, challenge taxonomy, or implementation chronology for a contribution.
 - Explain real dependencies and composition between mechanisms. Avoid describing unrelated optimizations as a unified design merely because they share a name.
@@ -25,14 +25,29 @@ These conventions govern English research-paper prose. Write **claim-first, conf
 
 ## 3. Section roles
 
-- **Abstract:** problem, key insight, approach, strongest substantiated headline evidence, and accurately bounded takeaway. No invented or unevaluated numbers.
-- **Introduction:** establish why the gap matters, the structural insight, differentiated approach, contributions, and representative evidence. Avoid implementation history and repeated self-qualification.
-- **Background / Related Work:** describe alternatives accurately and neutrally; compare them on the claimed novelty dimension rather than minimizing prior contributions.
-- **Motivation / Threat Model:** state assumptions, adversary, protected assets, and demonstrated versus hypothesized risks when relevant.
-- **Design:** use motivation → operational sequence → enforcement/invariants → consequence; give enough detail to make the claim credible without recounting every implementation step.
-- **Evaluation:** question or claim → fair baseline/setup → decisive metric/result → interpretation/tradeoff. Preserve absolute values, units, relevant workloads, and material limitations.
-- **Limitations:** state meaningful exclusions and costs once, clearly and without apologetic repetition; do not disguise them as future accomplishments.
-- **Conclusion:** reinforce the paper's central evidence-backed insight and demonstrated scope; do not add new, unsupported guarantees or unrelated caveats.
+| Section | What the reader should learn |
+|---|---|
+| Abstract | The problem, key insight, approach, strongest substantiated result and accurately bounded takeaway |
+| Introduction | Why the gap matters, how the insight addresses it, the contributions and representative evidence |
+| Background / Motivation | Established facts about the setting and consequences, with observed costs or risks distinguished from hypotheses |
+| Threat Model | Protected assets, adversary capabilities, trusted components, assumptions, enforced properties and exclusions |
+| Design | Why the decision follows from the constraint, how it works and which property it preserves |
+| Implementation | How actual implementation choices, platform constraints, unsupported cases and deviations relate to the model |
+| Evaluation | The question, fair comparison, decisive result and interpretation, including absolute values, units, relevant workloads and tradeoffs |
+| Discussion / Limitations | Implications, scope, costs and unresolved cases, with proposed extensions distinguished from demonstrated generality |
+| Related Work | What the strongest alternatives achieve and which difference matters under comparable assumptions |
+| Conclusion | The central evidence-backed insight and demonstrated scope, without new guarantees or unrelated caveats |
+
+### Writing a design decision
+
+For substantial Design drafting or restructuring, reconstruct the reasoning before rewriting. Use these questions selectively, without imposing a paragraph count or inventing a discarded alternative.
+
+1. What goal and concrete constraint make the decision necessary? If a straightforward alternative is discussed, what limitation is supported by evidence?
+2. What observation makes the proposed choice possible? Explain the decision before giving low-level details.
+3. Who performs the operation, under whose authority, in what order and on which state? Follow one representative execution when it clarifies an abstraction.
+4. Which invariant must survive, how is it maintained and what consequence follows? Explain the relevant cost or remaining limit. Preserve the distinction between an argument and measured evidence.
+
+If a premise is absent, flag the missing link to the author. For local polishing, improve the supplied explanation without expanding the section.
 
 ## 4. Sentences and terminology
 
@@ -54,10 +69,10 @@ These conventions govern English research-paper prose. Write **claim-first, conf
 ## 6. LaTeX and submission
 
 - Preserve macros, `\cite{}`, `\label{}`, cross-references, equations, parameter names, numbers, units, and datasets. Follow existing manuscript conventions instead of hard-coding macro-defined names.
-- Check anonymity and formatting against current venue rules; do not assume one venue's requirements apply to another.
+- When venue constraints affect the requested edit, check the applicable official rules for that stage. Reserve a complete compliance audit for an explicit request.
 
 ## Defensive-writing audit
 
-When the author requests a polish or defensive-writing audit, check whether the text: (1) buries its strongest supported result, (2) reports numbers without explaining their significance, (3) starts with unnecessary apologies or disadvantages, (4) repeats nonessential caveats, (5) reads like an implementation log, or (6) ends by diluting the key contribution. For each substantive issue, propose a stronger **LaTeX-compatible** revision that preserves factual scope. In an explicit audit, report **original → why it weakens the argument → proposed d**.
+During polishing, check for buried results, unexplained numbers, unnecessary apologies, repetitive caveats, implementation chronology and endings that dilute the contribution. Preserve factual scope and material qualifications. In an explicit audit, report **original → why it weakens the argument → proposed revision** with LaTeX-compatible alternatives.
 
 **Final safeguard:** compare the revision to the input. Preserve all material facts, negative evidence, baselines, qualifiers, technical semantics, and citation integrity. Never use confident writing as permission to hide a meaningful result or change the scientific claim.

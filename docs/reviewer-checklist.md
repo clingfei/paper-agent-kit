@@ -2,6 +2,8 @@
 
 Use this checklist for **critical review**, not as a template that every section must mechanically repeat. Prioritize issues that could change the paper's acceptance decision. Maintain a distinction between **observed manuscript defects**, **unverified suspicions**, and **proposed improvements**.
 
+Apply [claim-evidence.md](claim-evidence.md) to the pivotal claims in scope. For a section or a single figure, follow only the dependencies needed to judge that material. For a full review, connect the claims across the submitted paper.
+
 ## A. Thesis and contribution
 
 - Can a PC member explain the system, the core insight, and why it matters in roughly 30 seconds?
@@ -9,6 +11,8 @@ Use this checklist for **critical review**, not as a template that every section
 - Is the contribution a coherent design principle/model rather than a list of mechanisms, desired properties, or a three-item challenge taxonomy?
 - Do the actual operational semantics support the claimed model? If components are called layers, do they compose as described?
 - Is the Introduction's promise consistent with the actual implementation, evaluated devices, and limitations?
+- **Significance.** What changes for users, practitioners or researchers if the contribution holds? Could that consequence matter even if the techniques are familiar?
+- **Necessity.** Under the same assumptions and goals, what would a simpler design lose? Separate the central idea, mechanisms essential to it and optimizations needed for practicality. Treat apparent necessity as a question when no comparison is available.
 
 ## B. Closest prior work and novelty
 
@@ -19,6 +23,8 @@ Use this checklist for **critical review**, not as a template that every section
 - Does the paper fairly distinguish new conceptual insight from implementation effort?
 
 ## C. Security model and enforcement (when relevant)
+
+Use [security-argument.md](security-argument.md) for each pivotal guarantee. Select relevant checks from the questions below.
 
 - Are adversary capabilities, trusted components, assumptions, protected assets, and excluded attack classes explicit?
 - Is it clear what a compromised component can do within its own domain, and what it cannot do to other domains or privileged resources?
@@ -40,6 +46,8 @@ Use this checklist for **critical review**, not as a template that every section
 
 ## E. Evaluation and empirical support
 
+Use [evaluation-methodology.md](evaluation-methodology.md) when the judgment turns on experiment design, arithmetic, statistical interpretation or attribution.
+
 - Does each major question have a directly relevant experiment and an explicit answer, or an honest evidence gap?
 - Are baselines credible and configured fairly? Are native/alternate paths, overhead decomposition, and ablation used when necessary?
 - Are absolute values, units, hardware, workloads, trials, and aggregation visible wherever normalized ratios alone are misleading?
@@ -53,14 +61,21 @@ Use this checklist for **critical review**, not as a template that every section
 
 - Are central terms defined before use and used consistently across Abstract, Introduction, Design, and Evaluation?
 - Does the background describe existing systems neutrally before criticism appears in the appropriate section?
-- Can each figure/table be read at paper-column size, and does its caption establish the comparison and takeaway without overstating it?
+- For claim-bearing figures and tables, apply [figure-review.md](figure-review.md). Does the rendered evidence support the caption and surrounding interpretation?
 - Does every important citation both exist and support the exact surrounding assertion?
-- Are anonymity, format, page limits, appendix rules, and artifact requirements checked against the *current* venue instructions?
+- If submission compliance is in scope, use [submission-check](../.agents/skills/submission-check/SKILL.md) for the requested venue and stage. Keep compliance findings separate from scientific merit.
+
+## Weigh each objection
+
+- **Severity** describes the impact if the concern holds. `P0` jeopardizes the central thesis, guarantee or evidence. `P1` requires a substantial correction or justification. `P2` affects clarity or presentation.
+- **Confidence** describes the basis for the objection. `HIGH` has direct, matching evidence. `MEDIUM` needs a limited inference or has incomplete coverage. `LOW` depends on a material unresolved premise. State the reason, particularly for a high-impact uncertainty.
+- **Disposition** tracks a challenged objection after reconsidering the strongest defense. `CONFIRMED` stands on evidence. `PARTIALLY RESOLVED` retains only the stated residual concern. `DISMISSED` has been answered. `UNRESOLVED` needs a specific missing fact. This judgment concerns the objection, independently of the support status of the authors' claim.
+
+An omitted explanation can be confirmed while the implementation remains unknown. Report potential consequences conditionally. Keep dismissed objections out of the ranked defects. Never manufacture a rejection argument or scores to fill the format.
 
 ## Expected review output
 
-1. Start with a **three-sentence neutral summary** of the problem, proposed approach, and core evaluated result (or note missing evidence).
-2. List the **top acceptance-threatening issues first**, with severity `P0` (thesis/security/evidence fatal), `P1` (major revision), or `P2` (clarity/editorial).
-3. For each: give **location**, **precise objection**, **reason/evidence or uncertainty**, **strongest counterargument**, and **minimal actionable remedy**.
-4. Close with **what is convincing**, **what remains unverified**, and a **30-second champion statement**. Do not invent acceptance probabilities, external reviews, or test outcomes.
-5. Do not rewrite the paper as part of a read-only review unless expressly asked; the author decides whether to accept substantive changes.
+1. For focused reviews, lead with findings on the requested material. For a full review, introduce the problem, approach and strongest evaluated result or evidence gap in three neutral sentences.
+2. Rank the consequential issues first. Include location, objection, severity, confidence, evidence or uncertainty, strongest defense, remaining impact and minimal remedy. Give a disposition for reassessed objections. Separate what the existing text can clarify from what requires evidence or an author decision.
+3. State what holds up and what remains unchecked. Reserve the 30-second champion statement and accept/reject discussion for full reviews. If no substantive defect survives, say so.
+4. Keep read-only reviews separate from editing. Do not invent acceptance probabilities, external reviews or test outcomes.

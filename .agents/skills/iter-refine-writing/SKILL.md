@@ -1,50 +1,38 @@
 ---
 name: iter-refine-writing
-description: Run a deliberate 12-round serial writing refinement of an entire systems/security paper, covering structure, argument, cross-section consistency, language, citation support, and final semantic-drift audit. Use only when the user explicitly requests whole-paper iterative refinement, not for an ordinary paragraph or section polish.
+description: Run twelve serial rounds of writing refinement and a final semantic preservation check for an entire systems/security manuscript. Use only on explicit request for iterative whole-paper refinement or its read-only audit. Exclude ordinary polishing and PC reviews.
 ---
 
-# Twelve-Round Whole-Paper Writing Refinement
+# Twelve-round whole-paper writing refinement
 
-This is a **special, opt-in** whole-manuscript workflow. It improves communication, not the scientific contract. Follow `AGENTS.md` for edit authority, `docs/writing-style.md` for prose, and `docs/reviewer-checklist.md` only for relevant consistency/evidence criteria. Avoid treating a missing explicit RQ list as permission to invent RQs.
+Follow [AGENTS.md](../../../AGENTS.md) for edit authority and [writing-style.md](../../../docs/writing-style.md) for prose. Treat the thesis, questions, threat model, mechanisms, evidence and interpretation as author decisions. A missing explicit research-question list does not warrant creating one.
 
-## Entry and safeguards
+## Before editing
 
-- Discover the actual LaTeX entrypoint and `\input` / `\include` structure. Read the **entire** manuscript, including figures/tables, references, and limitations. Do not assume `docs/paper/`, `docs/idea-story.md`, or any run-log directory exists.
-- Record an entry snapshot or an accurate pre-edit diff of files to be changed so the final pass can compare against the **actual starting text**, including uncommitted edits. Never discard the user's existing changes; do not commit, stash-pop, or switch branches.
-- Identify the central claim, author-approved contributions, evaluation questions **if present**, and source of every major number. Treat their scientific meaning as read-only. Any new RQ, threat model, measurement, mechanism, or claim scope requires separate author approval.
-- If asked for a **read-only audit**, run all relevant checks and report prioritized edits without changing files. For an explicitly authorized refinement, apply small traceable edits in order, inspecting the diff after each round.
+- Identify the actual build target and active manuscript. Include figures, tables, references, relevant appendices and limitations. Record the exact starting text of affected files, including uncommitted changes, before any edit. Protect the user's work throughout. Do not switch branches, stash or commit.
+- In read-only mode, perform the checks and propose changes without writing files. Otherwise make small, attributable edits only within the authorized scope. Run the rounds serially. Multi-agent work requires an explicit request.
+- Use the references below only where applicable. They supply checks within a round. They do not authorize new experiments, literature surveys, submission checks or separate review cycles.
 
 ## Twelve serial rounds
 
-Run rounds in order; do not conceal skipped checks. Multiple-agent delegation is *optional*, never a dependency. No autonomous new experiments or research-direction changes.
-
-| Round | Focus | Required check |
+| Round | Focus | What to verify |
 |---|---|---|
-| 0 | Macro structure | Section order; problem → insight → mechanism → evidence; whether sections carry the claimed contribution |
-| 1 | Paragraph structure | Topic sentences, each paragraph's job, coherence within subsections, misplaced detail |
-| 2 | Section conventions | Abstract/Intro/Background/Design/Evaluation/Related Work/Limitations roles, venue-specific length and evidence layout |
-| 3 | Logic chain | Missing premises, circular arguments, unjustified causal links, mismatch between stated tradeoff and design |
-| 4 | Abstract + Introduction | Apply the role-map and correspondence checks of `rewrite-abstract-intro`; restructure only if justified and authorized |
-| 5 | Cross-section consistency | Architecture paths, actors, security boundaries, claims, figures, baselines, units, result qualifiers, citations |
-| 6 | Language: sentences | Split overloaded sentences, fix ambiguous subjects/referents and awkward clause connections |
-| 7 | Language: words | Remove filler, redundant terminology, vague verbs and needless jargon without changing technical nouns |
-| 8 | Terminology + defensive-writing audit | Definition order, one name per concept; flag buried strengths, needless self-weakening, and un-interpreted numbers; keep warranted qualifiers and real limitations |
-| 9 | Readability/flow | Old-to-new information, transitions, claim-first paragraphs, decisive evidence-led takeaways, consistent academic voice |
-| 10 | Citations and bibliography | Apply `citation-check` to high-impact assertions, unverified entries and missing references; preserve legitimate keys |
-| 11 | Meaning-preservation audit | Compare final text to entry snapshot: claims, numbers, RQs if present, threats, baselines/metrics, implementation semantics, citations, negative evidence, limitations and unintended deletions |
+| 0 | Read and establish the baseline | Read the entire paper. Use [claim-evidence.md](../../../docs/claim-evidence.md) to trace central promises, major numbers, evidence and scope at entry. |
+| 1 | Insight and structure | Identify the central insight, contribution hierarchy, paragraph roles and causal links. Flag missing premises and circular arguments. |
+| 2 | Abstract and Introduction | Use [intro-structure.md](../rewrite-abstract-intro/references/intro-structure.md) for roles and correspondence. Reorganize only when authorized. |
+| 3 | Background and motivation | Establish the significance of the problem, concrete constraints and an accurate account of alternatives. |
+| 4 | Threat model and guarantees | Use [security-argument.md](../../../docs/security-argument.md) for pivotal properties. Preserve actors, assumptions, authority, enforcement, exclusions and limits. |
+| 5 | Design and implementation | Explain why each decision follows, trace the operational sequence and distinguish proposed, implemented and unsupported cases. |
+| 6 | Evaluation | Use [evaluation-methodology.md](../../../docs/evaluation-methodology.md) for questions, fair comparisons, aggregation, causal claims, adverse results and limits of generality. |
+| 7 | Related work and citations | Check novelty wording, significance and simpler alternatives. Use [citation-check](../citation-check/SKILL.md) for pivotal claims, missing support and key integrity. |
+| 8 | Figures and tables | Use [figure-review.md](../../../docs/figure-review.md) for rendered readability, data, captions, panels and references. Record unavailable visual checks. |
+| 9 | Cross-section consistency | Reconcile names, definition order, mechanisms, numbers, units, scope and qualifications from the opening through Discussion and Conclusion. |
+| 10 | Language and flow | Refine topic sentences, agency, transitions and overloaded sentences. Apply the defensive-writing audit, retaining material qualifications and negative evidence. |
+| 11 | Final preservation audit | Compare with the entry snapshot and claim map. Check for changed meaning or omissions, restore unintended drift from this pass, and verify the final diff and available build. |
 
-## Per-round loop
+## Execution and completion
 
-1. Record findings as `MUST FIX`, `SHOULD FIX`, or `OPTIONAL`, with locations and reasons.
-2. Apply edits **only within the authorized scope**. Keep changes local and attributable; never automatically rewrite the entire source tree or modify raw results.
-3. Check the diff, citations, macros, units, and changes in technical meaning. If the change implies a scientific decision, leave a flagged question instead of silently editing it.
-4. Run the existing LaTeX build/check after substantive edits when available (at minimum at the end); disclose compilation failures and checks skipped. Do not claim the paper compiled from merely inspecting TeX.
-5. Advance to the next round. If an essential evidence source is unavailable, continue with qualified findings instead of inventing a result.
-
-## Completion
-
-- Round 11 is **restoration/audit only**: undo unauthorized drift; do not start another style rewrite there.
-- Return a concise round-by-round change log, the most consequential remaining issues, and an explicit preservation audit (changed/unchanged claims, numbers, references, scope).
-- Report build status and affected files. The workflow is done when no unaddressed writing blocker remains; scientific/evidence blockers must be reported to the author rather than cosmetically rewritten.
-
-Do not generate mandatory logs or call nonexistent project-specific Skills, subagents, or research gates. A user's request for an ordinary sentence polish should use `paper-writing`, not this workflow.
+- After each round, prioritize writing fixes as `MUST FIX`, `SHOULD FIX` or `OPTIONAL` and keep evidence gaps and author decisions separate. Inspect each edit against its starting text, including macros, labels, units, citations and technical meaning. Continue where possible if a source is unavailable and identify affected conclusions.
+- Round 11 is for verification and restoration only. Check specifically for changed quantifiers, research questions, baselines, statistical summaries, ordering, trust boundaries and lost limitations. Undo only the agent's own unintended changes. Preserve concurrent author edits.
+- After substantive edits use the existing build or checks when available, including on the final version. A successful build establishes compilation only. In a read-only audit compare the proposed changes with the original and state that no edits were applied.
+- Return a concise account of each round, affected paths, preservation findings, build status, skipped checks and unresolved scientific decisions. Avoid permanent logs. Report an incomplete pass explicitly if the full manuscript or required rounds were unavailable.

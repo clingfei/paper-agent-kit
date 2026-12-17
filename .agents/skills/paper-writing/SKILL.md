@@ -1,18 +1,18 @@
 ---
 name: paper-writing
-description: Draft, polish, shorten, or restructure research-paper prose and LaTeX while preserving technical claims and author intent. Use for requests to write or revise abstracts, introductions, sections, paragraphs, and captions.
+description: Draft, polish or shorten research-paper prose and LaTeX, including design explanations, individual opening paragraphs and captions. Preserve the author's technical meaning. Use rewrite-abstract-intro for rebuilding the opening argument and iter-refine-writing only for explicit iterative whole-paper refinement.
 ---
 
 # Paper Writing
 
-Use `docs/writing-style.md` as the sole detailed prose guide and `AGENTS.md` for authority and accuracy. Do not duplicate their rules here.
+Use [writing-style.md](../../../docs/writing-style.md) as the sole detailed prose guide and [AGENTS.md](../../../AGENTS.md) for authority and accuracy. Do not duplicate their rules here.
 
 ## Workflow
 
 1. **Establish scope:** Is this a local polish, structural rewrite, or new draft? Read the supplied excerpt and enough adjacent manuscript context; for a self-contained excerpt, no repository search is required.
-2. **Identify the strongest supported takeaway:** Note the paragraph's argumentative purpose, reader context, intended claim, and what mechanism detail belongs here. Make the contribution explicit instead of reporting a sequence of steps or numbers.
-3. **Revise to the requested depth:** Use the claim-driven and defensive-writing checks in `docs/writing-style.md`. Remove gratuitous apologies, hedging, and result-listing; lead with justified strengths. A local polish should not restructure the science. A larger rewrite may reorder explanations while keeping approved claims, material tradeoffs, and boundaries intact.
-4. **Check against sources where necessary:** Use the current manuscript for the described design, code for implementation, data for results, and primary references for prior work. Flag contradictions or author decisions rather than resolving them silently.
+2. Follow the section roles in [writing-style.md](../../../docs/writing-style.md). For a substantial Design rewrite use its “Writing a design decision” questions. For a caption preserve the actual comparison, metric and conditions. Use [figure-review.md](../../../docs/figure-review.md) if the request includes checking the rendered figure.
+3. Match the depth of revision to the request. Lead with the strongest supported takeaway where the section calls for it. Keep definitions, background and assumptions precise and neutral. For a larger rewrite, reorder explanations only within scope and retain approved claims, tradeoffs and boundaries.
+4. When the revision changes the emphasis or scope of a pivotal claim, use [claim-evidence.md](../../../docs/claim-evidence.md) to check support. Flag missing premises, contradictions or proposed scientific changes separately. Do not silently narrow, generalize or replace the author's claim.
 5. **Compare the result:** Check that meaning, qualifications, notation, citations, and relevant LaTeX are preserved and no new factual claims appeared.
 
 ## Output

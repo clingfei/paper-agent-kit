@@ -1,0 +1,4 @@
+interface:
+  display_name: "Submission Check"
+  short_description: "Check venue rules for the intended submission stage"
+  default_prompt: "Use $submission-check to check this submission against the official rules for its venue, cycle and stage."
