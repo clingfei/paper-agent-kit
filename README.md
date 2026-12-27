@@ -9,6 +9,7 @@ Paper Agent Kit 面向系统与安全会议，提供十个 Skill，支持作者�
 ```text
 AGENTS.md                           # 唯一的全局权限和准确性规则
 CLAUDE.md                           # Claude Code 入口，遵循 AGENTS.md
+install.sh                          # 将工具包按标准布局软链接到论文仓库
 docs/
   writing-style.md                  # 唯一的详细论文写作规范（发布会原则）
   reviewer-checklist.md             # 审稿标准、严重程度、可信度与质疑复核
@@ -35,7 +36,14 @@ docs/
 
 ## 安装
 
-将 `AGENTS.md`、`CLAUDE.md`、`docs/` 和 `.agents/skills/` 合并到 LaTeX 论文仓库根目录，保留项目已有规则和文件。`main.tex` 可以位于子目录，无需修改论文、数据、BibTeX 或编译配置。
+推荐使用 `install.sh` 将工具包软链接到论文仓库根目录（后续更新本仓库即可对所有论文自动生效）：
+
+```bash
+/path/to/paper-agent-kit/install.sh /path/to/paper-repo
+# 可选：--claude 同时建立 .claude/skills；--git-exclude 写入 .git/info/exclude；--force 备份冲突文件后替换
+```
+
+脚本会将 `AGENTS.md`、`CLAUDE.md`、`docs` 和 `.agents/skills` 软链接到目标目录（保留 `.agents/` 为本地真实目录，以便在 `.agents/rules/` 中存放单篇论文独有的规则）。也可手动将上述文件合并到 LaTeX 论文仓库根目录；`main.tex` 可以位于子目录，无需修改论文、数据、BibTeX 或编译配置。
 
 - **Codex：** 打开整个论文仓库；重新开始 Codex 会话以加载指令，明确调用 `$skill-name`，或要求读取对应 Skill 文件。
 - **Claude Code：** `CLAUDE.md` 引用全局规则；如果希望原生使用 `/skill-name`，可在仓库根目录执行 `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`（`.claude/skills` 未存在时）。也可让 Claude 直接读取指定 `SKILL.md`。

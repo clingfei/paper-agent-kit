@@ -57,6 +57,7 @@ If a premise is absent, flag the missing link to the author. For local polishing
 - Remove filler and unsupported absolutes such as *always*, *fully*, *impossible*, *negligible*, and *zero overhead*. Keep them only with adequate support and scope.
 - Prefer direct positive claims to repetitive “not X, but Y” formulations unless the contrast is important. Do not weaken a justified conclusion with unnecessary hedging.
 - Define acronyms on first substantive use and maintain consistent terminology; do not invent synonyms during polishing.
+- Integrate figure and table references into the explanation rather than appending a bare parenthetical pointer (e.g., `(\autoref{fig:x})`) to a general claim. On a visual's primary reference, walk the reader through the components, execution flow, or data trends it depicts using terms that match its labels (e.g., `As illustrated in~\autoref{fig:x}, ...`), reserving parenthetical cross-references for brief back-references to visuals explained elsewhere.
 
 ## 5. Evidence and technical precision
 

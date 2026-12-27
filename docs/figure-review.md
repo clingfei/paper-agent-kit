@@ -14,7 +14,7 @@ For each relevant figure, table or panel, identify the main point a reader shoul
 - If only a source file, extracted text or standalone asset is available, check the content it exposes. State which layout, color or readability judgments remain unverified. A caption cannot establish whether the plotted series are distinguishable.
 - For diagrams, compare boundaries, execution context, actor names, ownership, arrow direction and order with the corresponding prose. Distinguish logical groupings from enforcement boundaries.
 - For results, reconcile axes, scales, units, normalization, omitted ranges, uncertainty, panel labels, symbols and baselines with the text and underlying numbers when available. Use [evaluation-methodology.md](evaluation-methodology.md) for quantitative checks. Flag visually estimated values as approximate.
-- Read caption and figure together, then compare them with the surrounding claim and cross-references. Check whether a key qualifier or unfavorable case disappears, or two figures repeat the same point without adding evidence.
+- Read caption and figure together, then compare them with the surrounding claim and cross-references. Check whether the primary text reference walks through the figure rather than leaving a bare parenthetical pointer, whether a key qualifier or unfavorable case disappears, or whether two figures repeat the same point without adding evidence.
 
 Report the page, figure/table and panel, what a reader could infer, why that matters, and a minimal remedy. Keep design suggestions separate from factual discrepancies. Do not alter figures or underlying data during review.
 
