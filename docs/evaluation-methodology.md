@@ -31,7 +31,7 @@ For positive baseline `B` and candidate `C` in matching units, check the paper's
 | Throughput gain or footprint increase | `100 × (C/B − 1)%` |
 | Speedup for fixed work | `B/C` for elapsed time, `C/B` for rate |
 
-- Check the direction and denominator. A rate dropping from 100 to 80 loses 20% and requires a 25% increase to recover. For rates already expressed as percentages distinguish percentage points from relative change. Report absolute differences if the ratio is undefined.
+- Check the direction and denominator; for quantities already expressed as percentages, distinguish percentage points from relative change, and report absolute differences if the ratio is undefined.
 - Match the unit being averaged. Distinguish pooled throughput (total work divided by total time), a mean of rates, a ratio of means and a mean of paired ratios. For a geometric mean of positive ratios take `exp(mean(log(Cᵢ/Bᵢ)))` before converting the ratio into overhead. Preserve weighting.
 - Distinguish trials from samples within a trial, mean from median, per-run percentiles from pooled percentiles, and typical behavior from a maximum. Check variability, tails or confidence intervals when they affect the conclusion. Never infer a distribution or significance from a point estimate.
 - Compare like with like across figures and sections. Check rounding intervals and configuration differences before declaring a contradiction. A calculation from published rounded values verifies only arithmetic at that precision. A plotted point read visually is approximate.

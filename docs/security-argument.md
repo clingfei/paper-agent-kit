@@ -14,7 +14,7 @@ For each central guarantee, trace the reasoning below in the active manuscript. 
 ## Check the reasoning
 
 - Distinguish a premise, a mechanism and a consequence. If an invariant is inferred by the reviewer, label it as an interpretation. Never add an assumption to complete the authors' argument.
-- Keep memory access, control flow, delegated authority and availability separate when the paper makes distinct promises. A smaller interface measures exposure by count. A least-privilege conclusion also needs an argument about the authority associated with those operations.
+- Keep memory access, control flow, delegated authority and availability separate when the paper makes distinct promises; distinguish interface size from the authority of the exposed operations.
 - For a guarantee that depends on multiple mechanisms, identify what each provides and what the next assumes. Check whether the explanation covers relevant changes of ownership, asynchronous work, failure, revocation and optimizations. Use the cases relevant to this paper.
 - Distinguish a model or proof with stated premises, correspondence of the implementation to the design, observations under tested conditions and indirect metrics. State which question each answers. An observation alone cannot justify an unrestricted safety claim.
 

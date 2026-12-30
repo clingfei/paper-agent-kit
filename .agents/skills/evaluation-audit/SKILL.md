@@ -22,8 +22,6 @@ python3 .agents/skills/evaluation-audit/scripts/compare.py time 100 125 100 80 -
 python3 .agents/skills/evaluation-audit/scripts/compare.py footprint 100 125
 ```
 
-The footprint example gives `footprint_ratio=1.25` (candidate divided by baseline), `footprint_increase_pct=25.00` and `footprint_reduction_pct=-25.00`. Report this as a 25% increase. The two percentages describe the same change with opposite signs.
-
 ## Report
 
 Lead with the consequence for the requested claim. Show the decisive calculation or comparison, the evidence inspected and its support status. Distinguish checks against published values, reanalysis of existing raw data and measurements that would require a new experiment. For several issues, rank them using [reviewer-checklist.md](../../../docs/reviewer-checklist.md). Propose the smallest discriminating check and what a tie or loss would mean, if needed.

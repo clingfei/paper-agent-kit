@@ -8,7 +8,7 @@ Apply [claim-evidence.md](claim-evidence.md) to the pivotal claims in scope. For
 
 - Can a PC member explain the system, the core insight, and why it matters in roughly 30 seconds?
 - Does the paper challenge a real existing assumption or solve a meaningful problem, rather than merely applying an existing tool in a new setting?
-- Is the contribution a coherent design principle/model rather than a list of mechanisms, desired properties, or a three-item challenge taxonomy?
+- Is the contribution a coherent design principle/model rather than a list of mechanisms, desired properties, or a challenge taxonomy?
 - Do the actual operational semantics support the claimed model? If components are called layers, do they compose as described?
 - Is the Introduction's promise consistent with the actual implementation, evaluated devices, and limitations?
 - **Significance.** What changes for users, practitioners or researchers if the contribution holds? Could that consequence matter even if the techniques are familiar?
@@ -29,17 +29,16 @@ Use [security-argument.md](security-argument.md) for each pivotal guarantee. Sel
 - Are adversary capabilities, trusted components, assumptions, protected assets, and excluded attack classes explicit?
 - Is it clear what a compromised component can do within its own domain, and what it cannot do to other domains or privileged resources?
 - Are *data access*, *instruction/control-flow access*, and *authority via privileged services* distinguished where they differ?
-- Are crossing gates, capability checks, instance/task associations, memory sharing, and device permissions enforced by a trusted party?
-- Have nested calls, re-entrancy, concurrency, interrupts, task preemption/migration, resource teardown, and asynchronous completion been considered where relevant?
-- Can DMA, MMIO, device configuration, or external writable references bypass CPU-enforced protections? Are copy-on-write interactions and permissions specified?
-- Are untrusted identifiers, buffer bounds, object ownership, and resource lifetimes validated to prevent cross-domain confusion and stale-reference abuse?
-- Do attack evaluations actually match the stated threat model, rather than weaker bugs or excluded attacker powers?
-- Is the distinction between memory protection and confused-deputy resistance both stated and enforced, not merely asserted?
+- Are boundary transitions, authorization checks, principal/context bindings, and shared-state permissions enforced by a trusted party?
+- Have concurrency, re-entrancy, interrupts/preemption, asynchronous completion, and resource teardown been considered where relevant?
+- Can alternate access paths (e.g., devices/DMA, shared mappings, aliases, or external references) bypass the primary enforcement mechanism?
+- Are untrusted inputs, identifiers, bounds, ownership, and lifetimes validated across trust boundaries (including confused-deputy paths)?
+- Do security evaluations actually match the stated threat model, rather than weaker bugs or excluded attacker capabilities?
 
 ## D. Design and correctness
 
 - Does the execution sequence make clear who runs code, where it runs, and who retains scheduling, resource, and authorization control?
-- Is the architectural isolation boundary consistently described across text, diagrams, and adapters?
+- Are system and trust boundaries consistently described across prose, diagrams, and interfaces?
 - Is every optimization linked to the bottleneck it addresses and the correctness/security invariant it preserves?
 - Are platform-specific assumptions, resource limits, compatibility constraints, and failure modes acknowledged?
 - Are the most important edge cases and negative interactions between mechanisms discussed?

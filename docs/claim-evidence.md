@@ -25,5 +25,3 @@ Use this for pivotal claims in the requested scope. Keep the mapping in working 
 - `CONTRADICTED` requires affirmative incompatible evidence for the same version, conditions and definition. Reconcile differences in scope, aggregation and rounding first.
 
 For material findings give the claim and location, manuscript evidence and status, independent source and status where applicable, consequence, and smallest clarification or missing check. Cite a page, table, code revision/path, dataset slice or primary passage. Combine repeated findings. Keep proposed changes to scientific scope separate for the author.
-
-A table reporting a 22 ms median supports “the median was below 23 ms.” If the paper also claims that every run finished within 23 ms, the combined statement is `PARTIAL`. The maximum remains `UNVERIFIED` without further evidence. A matching trial of 27 ms would contradict the bound.

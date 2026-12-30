@@ -53,10 +53,12 @@ If a premise is absent, flag the missing link to the author. For local polishing
 
 - Prefer connected academic prose over fragments and disconnected bullet lists. Split overloaded sentences without losing their reasoning.
 - Use precise verbs and agency: *propose* for designs, *observe/measure* for results, and *show/demonstrate* only when supported.
+- Match grammatical subjects to the actual actor: use the system name (e.g., `\sys`) for architectural mechanisms, invariants, and policies; name the specific component or role (e.g., the host, an instance, the caller, or the scheduler) for runtime operations to clarify execution boundaries and avoid repetitive `\sys` sentence openings; and reserve *we* for human actions such as observations, high-level design choices, codebase modifications, and experimental procedures.
 - Avoid LaTeX em dashes (`---`) and semicolons joining unrelated independent clauses; prefer commas, parentheses, or sentences.
 - Remove filler and unsupported absolutes such as *always*, *fully*, *impossible*, *negligible*, and *zero overhead*. Keep them only with adequate support and scope.
 - Prefer direct positive claims to repetitive “not X, but Y” formulations unless the contrast is important. Do not weaken a justified conclusion with unnecessary hedging.
 - Define acronyms on first substantive use and maintain consistent terminology; do not invent synonyms during polishing.
+- When drafting from non-English or informal author notes, preserve every technical claim, actor, condition, ordering, and quantifier, not the source-language clause skeleton. Write idiomatic English systems prose rather than literal calques, using English mood and discourse markers to connect reasoning (e.g., subjunctive *would* for a rejected alternative followed by *instead* for the chosen design) instead of stringing bare translated clauses together.
 - Integrate figure and table references into the explanation rather than appending a bare parenthetical pointer (e.g., `(\autoref{fig:x})`) to a general claim. On a visual's primary reference, walk the reader through the components, execution flow, or data trends it depicts using terms that match its labels (e.g., `As illustrated in~\autoref{fig:x}, ...`), reserving parenthetical cross-references for brief back-references to visuals explained elsewhere.
 
 ## 5. Evidence and technical precision
